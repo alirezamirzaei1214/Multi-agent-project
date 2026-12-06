@@ -4,6 +4,16 @@ from dotenv import load_dotenv
 
 # فایل .env را می‌خواند و متغیرها را در os می‌گذارد
 load_dotenv()
+# on Streamlit Cloud, read secrets too
+import os as _os
+if not _os.getenv("OPENAI_API_KEY"):
+    try:
+        import streamlit as st
+        _os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
+        _os.environ["OPENAI_BASE_URL"] = st.secrets.get("OPENAI_BASE_URL", "")
+        _os.environ["MODEL_NAME"] = st.secrets.get("MODEL_NAME", "gpt-4o-mini")
+    except Exception:
+        pass
 
 # ---------- مدل هوش مصنوعی ----------
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
