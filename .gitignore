@@ -1,0 +1,23 @@
+# کلیدها و محیط
+.env
+.venv/
+venv/
+
+# پایتون
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# خروجی‌های پروژه
+outputs/
+logs/
+*.log
+
+# داده‌های محلی
+data/kb_docs/*.pdf
+data/kb_docs/*.docx
+data/vector_store/
+
+# سیستم‌عامل
+.DS_Store
+Thumbs.db
