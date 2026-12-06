@@ -50,10 +50,31 @@ def load_prompt(filename: str) -> str:
         return f.read()
 
 
+def _close_truncated(text: str) -> str:
+    """If the model output was cut mid-JSON (finish_reason=length),
+    close open strings/brackets so the JSON becomes parseable."""
+    # if we are inside an unterminated string, close it
+    quotes = text.count('"') - text.count('\\"')
+    if quotes % 2 == 1:
+        text += '"'
+    # close open structures (last opened first)
+    stack = []
+    for ch in text:
+        if ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]":
+            if stack:
+                stack.pop()
+    for closer in reversed(stack):
+        text += closer
+    return text
+
+
 def parse_json(text: str):
     """Robust JSON extraction from model output.
     Handles: markdown code fences, text before/after the JSON,
-    newlines inside strings (strict=False). Raises ValueError if no JSON at all."""
+    newlines inside strings (strict=False), truncated JSON (auto-closed).
+    Raises ValueError if no JSON at all."""
     GRAVE = chr(96) * 3
     text = text.replace(GRAVE + "json", "").replace(GRAVE, "")
 
@@ -65,6 +86,12 @@ def parse_json(text: str):
     if idx is None:
         raise ValueError("no JSON found in model output")
 
+    body = text[idx:]
     decoder = json.JSONDecoder(strict=False)
-    obj, _end = decoder.raw_decode(text[idx:])
-    return obj
+    try:
+        obj, _end = decoder.raw_decode(body)
+        return obj
+    except json.JSONDecodeError:
+        # truncated output -> try to close it
+        obj, _end = decoder.raw_decode(_close_truncated(body))
+        return obj
