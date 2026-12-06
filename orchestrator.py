@@ -31,6 +31,15 @@ class Orchestrator:
 
         # ---------- stage 0: memory check ----------
         cached = memory.find_similar(topic)
+        # only trust cache if it looks like a healthy report
+        if cached:
+            c = cached["report"].get("content", "")
+            bad_cache = (not c.strip()
+                         or c.strip().startswith("{")
+                         or "http" not in c)
+            if bad_cache:
+                print("   (cached report was broken -> re-researching)")
+                cached = None
         if cached:
             print("\n[STAGE 0] found a previous report for this topic in memory!")
             report = cached["report"]
