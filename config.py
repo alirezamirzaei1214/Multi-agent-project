@@ -40,7 +40,7 @@ for d in (OUTPUTS_DIR, LOGS_DIR):
     os.makedirs(d, exist_ok=True)
 
 # ---------- تنظیمات مدل ----------
-MAX_TOKENS_RESPONSE = 2000      # حداکثر طول هر پاسخ مدل
+MAX_TOKENS_RESPONSE = 7000      # حداکثر طول هر پاسخ مدل
 TEMPERATURE = 0.2               # هرچه کمتر، پاسخ‌های منظم‌تر و کم‌خیال‌تر
 REQUEST_TIMEOUT = 120          # ثانیه — سقف انتظار برای هر درخواست به مدل
 
