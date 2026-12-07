@@ -6,19 +6,11 @@ A production-style **multi-agent AI system** that turns any topic into a sourced
 
 ---
 
-## 🎬 Demo
 
-> 💡 **How to add your own screenshots/video to this section:**
-> 1. Take a screenshot → save as `docs/screenshot_app.png` in the repo
-> 2. Record a short video (e.g. with Xbox Game Bar: `Win+G`, or OBS) → save as `docs/demo.mp4`
-> 3. Commit & push. Then replace the lines below with:
->
 > ![App screenshot](docs/Screenshot-1.png)
->
-> For video, GitHub doesn't play `.mp4` in README — use one of these:
-> - Upload the video to YouTube → put the link: `[▶ Watch demo](youtube-link)`
-> - Or a GIF: `![demo](docs/demo.gif)` (GIFs do play in README)
-
+> ![App screenshot](docs/Screenshot-2.png)
+> ![App screenshot](docs/Screenshot-3.png)
+> ![App screenshot](docs/Screenshot-4.png)
 ---
 
 ## 🧠 Architecture
